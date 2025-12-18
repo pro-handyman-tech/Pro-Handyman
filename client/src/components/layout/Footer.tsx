@@ -1,4 +1,5 @@
 import { Wrench, Hammer, Phone, Mail, MapPin } from "lucide-react";
+import { Link } from "wouter";
 
 export function Footer() {
   return (
@@ -16,24 +17,11 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-lg font-bold mb-6 text-white uppercase tracking-wider">Services</h4>
-            <ul className="space-y-3 text-primary-foreground/70">
-              <li><a href="#" className="hover:text-secondary transition-colors">Plumbing Repair</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors">Electrical Work</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors">HVAC Maintenance</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors">Custom Carpentry</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors">General Repairs</a></li>
-            </ul>
-          </div>
-
-          <div>
             <h4 className="text-lg font-bold mb-6 text-white uppercase tracking-wider">Company</h4>
             <ul className="space-y-3 text-primary-foreground/70">
-              <li><a href="#" className="hover:text-secondary transition-colors">About Us</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors">Our Team</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors">Testimonials</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors">Careers</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors">Privacy Policy</a></li>
+              <li><a href="/#about" className="hover:text-secondary transition-colors">About Us</a></li>
+              <li><a href="/#reviews" className="hover:text-secondary transition-colors">Testimonials</a></li>
+              <li><Link href="/privacy-policy"><a className="hover:text-secondary transition-colors">Privacy Policy</a></Link></li>
             </ul>
           </div>
 
