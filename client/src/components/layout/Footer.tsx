@@ -40,14 +40,6 @@ export function Footer() {
           <div>
             <h4 className="text-lg font-bold mb-6 text-white uppercase tracking-wider">Contact</h4>
             <ul className="space-y-4 text-primary-foreground/70">
-              <li className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-secondary shrink-0" />
-                <span>123 Craftsman Blvd,<br />Suite 400<br />Build City, ST 12345</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="h-5 w-5 text-secondary shrink-0" />
-                <span>(555) 123-4567</span>
-              </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-secondary shrink-0" />
                 <span>service@agapeservice.com</span>
