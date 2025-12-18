@@ -30,7 +30,7 @@ export function Footer() {
             <ul className="space-y-4 text-primary-foreground/70">
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-secondary shrink-0" />
-                <span>service@agapeservice.com</span>
+                <span>agapeservicellc@hotmail.com</span>
               </li>
             </ul>
           </div>
