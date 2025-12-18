@@ -223,6 +223,8 @@ export default function Home() {
               <h2 className="text-4xl md:text-5xl font-bold font-display mb-6">HIRE A PRO.<br/>HELP A NEIGHBOR.</h2>
               <p className="text-primary-foreground/80 text-lg mb-8 leading-relaxed">
                 We believe that safe housing is a right, not a privilege. Your project directly subsidizes essential repairs for elderly and disabled residents in our area.
+                <br/><br/>
+                If your project is chosen to be serviced by AGAPEService, we will contact you directly. Otherwise, we will provide the service of helping you acquire a service company that can meet your needs.
               </p>
               <ul className="space-y-4 mb-8">
                 {[
