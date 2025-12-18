@@ -1,6 +1,5 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Phone } from "lucide-react";
 
 export function Navbar() {
   return (
@@ -21,9 +20,13 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-4">
-          <Button variant="default" size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold uppercase tracking-wide hidden sm:flex">
-            <Phone className="mr-2 h-4 w-4" />
-            (555) 123-4567
+          <Button 
+            variant="default" 
+            size="lg" 
+            className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold uppercase tracking-wide hidden sm:flex"
+            onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            Get Started
           </Button>
         </div>
       </div>
