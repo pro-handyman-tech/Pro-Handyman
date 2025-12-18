@@ -1,0 +1,368 @@
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { CheckCircle2, Star, ArrowRight, ShieldCheck, Clock, PenTool } from "lucide-react";
+import { motion } from "framer-motion";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
+
+// Image Imports
+import heroImage from "@assets/generated_images/professional_handyman_with_tool_belt_in_a_modern_home.png";
+import plumbingImage from "@assets/generated_images/close_up_of_professional_plumbing_tools_and_copper_pipes.png";
+import electricalImage from "@assets/generated_images/electrician_using_a_multimeter_on_a_panel.png";
+import hvacImage from "@assets/generated_images/hvac_technician_inspecting_an_ac_unit.png";
+import carpentryImage from "@assets/generated_images/carpenter_planing_a_piece_of_wood.png";
+
+const formSchema = z.object({
+  name: z.string().min(2, "Name is required"),
+  email: z.string().email("Invalid email address"),
+  service: z.string().min(1, "Please select a service"),
+  message: z.string().min(10, "Please provide more details"),
+});
+
+export default function Home() {
+  const { toast } = useToast();
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      service: "",
+      message: "",
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    console.log(values);
+    toast({
+      title: "Request Sent!",
+      description: "We'll be in touch shortly to schedule your estimate.",
+    });
+    form.reset();
+  }
+
+  const services = [
+    {
+      title: "Plumbing",
+      description: "Leak repairs, pipe installation, water heater maintenance, and fixture updates.",
+      image: plumbingImage,
+    },
+    {
+      title: "Electrical",
+      description: "Panel upgrades, lighting installation, outlet repairs, and safety inspections.",
+      image: electricalImage,
+    },
+    {
+      title: "HVAC",
+      description: "AC repair, furnace maintenance, duct cleaning, and system troubleshooting.",
+      image: hvacImage,
+    },
+    {
+      title: "Carpentry",
+      description: "Custom shelving, trim work, door installation, and structural repairs.",
+      image: carpentryImage,
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-background font-sans">
+      <Navbar />
+
+      {/* Hero Section */}
+      <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src={heroImage} 
+            alt="Professional Handyman" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/40" />
+        </div>
+        
+        <div className="container relative z-10 px-4 text-white">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="max-w-3xl"
+          >
+            <Badge className="bg-secondary text-secondary-foreground hover:bg-secondary mb-6 px-4 py-1 text-sm font-bold tracking-wider uppercase">
+              Licensed & Insured
+            </Badge>
+            <h1 className="text-5xl md:text-7xl font-bold font-display leading-[1.1] mb-6 tracking-tight">
+              MASTER CRAFTSMANSHIP FOR YOUR HOME
+            </h1>
+            <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl leading-relaxed">
+              From minor repairs to major renovations, Apex delivers rugged reliability and skilled expertise. Plumbing, Electrical, HVAC, and Carpentry under one roof.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold uppercase tracking-wide text-base h-14 px-8">
+                Get a Free Estimate
+              </Button>
+              <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-primary font-bold uppercase tracking-wide text-base h-14 px-8">
+                View Our Services
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Trust Indicators */}
+      <section className="bg-muted py-12 border-b">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="flex items-center gap-4 p-4">
+              <div className="bg-white p-3 rounded-full shadow-sm">
+                <ShieldCheck className="h-8 w-8 text-primary" />
+              </div>
+              <div>
+                <h3 className="font-bold text-lg font-display uppercase">100% Satisfaction</h3>
+                <p className="text-muted-foreground text-sm">Guaranteed quality on every job.</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 p-4">
+              <div className="bg-white p-3 rounded-full shadow-sm">
+                <Clock className="h-8 w-8 text-primary" />
+              </div>
+              <div>
+                <h3 className="font-bold text-lg font-display uppercase">Punctual Service</h3>
+                <p className="text-muted-foreground text-sm">We value your time and schedule.</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 p-4">
+              <div className="bg-white p-3 rounded-full shadow-sm">
+                <PenTool className="h-8 w-8 text-primary" />
+              </div>
+              <div>
+                <h3 className="font-bold text-lg font-display uppercase">Expert Technicians</h3>
+                <p className="text-muted-foreground text-sm">Certified professionals only.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold font-display text-primary mb-4">OUR EXPERTISE</h2>
+            <div className="h-1 w-20 bg-secondary mx-auto mb-6" />
+            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+              We handle the tough jobs so you don't have to. Comprehensive home maintenance solutions.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {services.map((service, index) => (
+              <motion.div
+                key={index}
+                whileHover={{ y: -10 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                <Card className="overflow-hidden border-none shadow-lg h-full group">
+                  <div className="relative h-64 overflow-hidden">
+                    <img 
+                      src={service.image} 
+                      alt={service.title} 
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80" />
+                    <div className="absolute bottom-4 left-4 text-white">
+                      <h3 className="text-2xl font-bold font-display uppercase tracking-wide">{service.title}</h3>
+                    </div>
+                  </div>
+                  <CardContent className="p-6 bg-card">
+                    <p className="text-muted-foreground mb-4 leading-relaxed">
+                      {service.description}
+                    </p>
+                    <a href="#" className="flex items-center text-primary font-bold uppercase text-sm tracking-wide hover:text-secondary transition-colors group-hover:underline decoration-secondary underline-offset-4">
+                      Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                    </a>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA / Why Choose Us */}
+      <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
+        {/* Abstract background pattern */}
+        <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)", backgroundSize: "30px 30px" }}></div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-bold font-display mb-6">BUILT ON TRUST. <br/>FORGED IN QUALITY.</h2>
+              <p className="text-primary-foreground/80 text-lg mb-8 leading-relaxed">
+                We don't cut corners. Our team of certified professionals brings decades of experience to every project. Whether it's a leaky faucet or a full remodel, we treat your home with the respect it deserves.
+              </p>
+              <ul className="space-y-4 mb-8">
+                {[
+                  "Licensed, Bonded, and Insured",
+                  "Transparent Upfront Pricing",
+                  "1-Year Craftsmanship Warranty",
+                  "Same-Day Emergency Service"
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 font-medium">
+                    <CheckCircle2 className="text-secondary h-6 w-6 shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-bold uppercase tracking-wide">
+                Schedule Service Now
+              </Button>
+            </div>
+            <div className="relative">
+              <div className="absolute -inset-4 bg-secondary/20 rounded-xl blur-2xl transform rotate-3"></div>
+              <Card className="relative bg-white text-foreground p-8 shadow-2xl border-none">
+                <h3 className="text-2xl font-bold font-display text-primary mb-6">REQUEST A QUOTE</h3>
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <FormField
+                      control={form.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Full Name</FormLabel>
+                          <FormControl>
+                            <Input placeholder="John Doe" {...field} className="bg-gray-50" />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Email Address</FormLabel>
+                          <FormControl>
+                            <Input placeholder="john@example.com" {...field} className="bg-gray-50" />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="service"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Service Needed</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger className="bg-gray-50">
+                                <SelectValue placeholder="Select a service" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="plumbing">Plumbing</SelectItem>
+                              <SelectItem value="electrical">Electrical</SelectItem>
+                              <SelectItem value="hvac">HVAC</SelectItem>
+                              <SelectItem value="carpentry">Carpentry</SelectItem>
+                              <SelectItem value="other">Other / General Repair</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="message"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Project Details</FormLabel>
+                          <FormControl>
+                            <Textarea 
+                              placeholder="Tell us about your project..." 
+                              className="min-h-[100px] bg-gray-50" 
+                              {...field} 
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <Button type="submit" className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold uppercase tracking-wide py-6">
+                      Send Request
+                    </Button>
+                  </form>
+                </Form>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section id="reviews" className="py-24 bg-muted/50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold font-display text-primary mb-4">CLIENT TESTIMONIALS</h2>
+            <div className="h-1 w-20 bg-secondary mx-auto" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                name: "Sarah Jenkins",
+                role: "Homeowner",
+                quote: "Apex fixed a complex plumbing issue that two other companies couldn't figure out. Professional, clean, and fast.",
+                stars: 5
+              },
+              {
+                name: "Michael Torres",
+                role: "Small Business Owner",
+                quote: "I use Apex for all maintenance at my restaurant. Their HVAC technicians are top-notch and always arrive on time.",
+                stars: 5
+              },
+              {
+                name: "David Chen",
+                role: "Real Estate Agent",
+                quote: "My go-to recommendation for clients preparing to sell. The carpentry work they did on a deck repair was flawless.",
+                stars: 5
+              }
+            ].map((review, i) => (
+              <Card key={i} className="border-none shadow-md bg-white">
+                <CardContent className="p-8">
+                  <div className="flex gap-1 text-secondary mb-4">
+                    {[...Array(review.stars)].map((_, i) => (
+                      <Star key={i} className="h-5 w-5 fill-current" />
+                    ))}
+                  </div>
+                  <p className="text-foreground/80 italic mb-6 text-lg">"{review.quote}"</p>
+                  <div>
+                    <p className="font-bold text-primary font-display uppercase tracking-wide">{review.name}</p>
+                    <p className="text-sm text-muted-foreground">{review.role}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}
