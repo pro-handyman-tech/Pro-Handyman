@@ -205,9 +205,6 @@ export default function Home() {
                     <p className="text-muted-foreground mb-4 leading-relaxed">
                       {service.description}
                     </p>
-                    <a href="#" className="flex items-center text-primary font-bold uppercase text-sm tracking-wide hover:text-secondary transition-colors group-hover:underline decoration-secondary underline-offset-4">
-                      Learn More <ArrowRight className="ml-2 h-4 w-4" />
-                    </a>
                   </CardContent>
                 </Card>
               </motion.div>
