@@ -220,7 +220,7 @@ export default function Home() {
             <h2 className="text-4xl md:text-5xl font-bold font-display text-primary mb-8">OUR STORY</h2>
             <div className="bg-white p-8 md:p-12 rounded-lg shadow-sm border border-border">
               <p className="text-xl leading-relaxed text-foreground/80 mb-6 font-medium">
-                "I founded AGAPEService with lifelong experience in the trade, driven by a vision to do more than just fix houses."
+                "I founded AGAPEService with lifelong experience in the craftsman and mechanical trades associated with home maintenance and repairs, driven by a vision to do more than just fix houses."
               </p>
               <div className="h-px w-full bg-border my-8" />
               <p className="text-lg leading-relaxed text-muted-foreground text-left">
