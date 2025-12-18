@@ -135,8 +135,12 @@ export default function Home() {
               Every project you book with AGAPEService helps fund sliding-scale repairs for elderly and disabled neighbors in our community.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold uppercase tracking-wide text-base h-14 px-8">
-                Get a Free Estimate
+              <Button 
+                size="lg" 
+                className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold uppercase tracking-wide text-base h-14 px-8"
+                onClick={() => document.getElementById('request-form')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Request Service
               </Button>
               <Button 
                 size="lg" 
@@ -278,7 +282,7 @@ export default function Home() {
                 Please only make one request and we will try to be in touch within one full business day.
               </p>
             </div>
-            <div className="relative">
+            <div className="relative" id="request-form">
               <div className="absolute -inset-4 bg-secondary/20 rounded-xl blur-2xl transform rotate-3"></div>
               <Card className="relative bg-white text-foreground p-8 shadow-2xl border-none">
                 <h3 className="text-2xl font-bold font-display text-primary mb-6">REQUEST A QUOTE</h3>
