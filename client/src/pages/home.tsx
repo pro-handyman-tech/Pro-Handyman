@@ -21,11 +21,11 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 
 // Image Imports
-import heroImage from "@assets/generated_images/professional_handyman_with_tool_belt_in_a_modern_home.png";
-import plumbingImage from "@assets/generated_images/close_up_of_professional_plumbing_tools_and_copper_pipes.png";
-import electricalImage from "@assets/generated_images/electrician_using_a_multimeter_on_a_panel.png";
-import hvacImage from "@assets/generated_images/hvac_technician_inspecting_an_ac_unit.png";
-import carpentryImage from "@assets/generated_images/carpenter_planing_a_piece_of_wood.png";
+import heroImage from "@assets/generated_images/modern_renovated_kitchen_with_hardwood_floors_and_pendant_lights.png";
+import plumbingImage from "@assets/generated_images/luxury_chrome_bathroom_faucet_close_up.png";
+import electricalImage from "@assets/generated_images/modern_geometric_ceiling_light_fixture.png";
+import flooringImage from "@assets/generated_images/rich_oak_hardwood_flooring_texture.png";
+import fixturesImage from "@assets/generated_images/modern_kitchen_farmhouse_sink_and_fixtures.png";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -57,24 +57,24 @@ export default function Home() {
 
   const services = [
     {
-      title: "Plumbing",
-      description: "Leak repairs, pipe installation, water heater maintenance, and fixture updates.",
+      title: "Plumbing Fixtures",
+      description: "Installation and repair of high-end faucets, sinks, showers, and modern bathroom hardware.",
       image: plumbingImage,
     },
     {
-      title: "Electrical",
-      description: "Panel upgrades, lighting installation, outlet repairs, and safety inspections.",
+      title: "Electrical Fixtures",
+      description: "Modern lighting installation, chandelier hanging, smart switches, and outlet upgrades.",
       image: electricalImage,
     },
     {
-      title: "HVAC",
-      description: "AC repair, furnace maintenance, duct cleaning, and system troubleshooting.",
-      image: hvacImage,
+      title: "Flooring",
+      description: "Expert installation of hardwood, tile, laminate, and vinyl plank flooring solutions.",
+      image: flooringImage,
     },
     {
-      title: "Carpentry",
-      description: "Custom shelving, trim work, door installation, and structural repairs.",
-      image: carpentryImage,
+      title: "Kitchen & Bath",
+      description: "Complete fixture updates, vanity installation, and kitchen sink replacements.",
+      image: fixturesImage,
     },
   ];
 
@@ -275,10 +275,10 @@ export default function Home() {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="plumbing">Plumbing</SelectItem>
-                              <SelectItem value="electrical">Electrical</SelectItem>
-                              <SelectItem value="hvac">HVAC</SelectItem>
-                              <SelectItem value="carpentry">Carpentry</SelectItem>
+                              <SelectItem value="plumbing">Plumbing Fixtures</SelectItem>
+                              <SelectItem value="electrical">Electrical Fixtures</SelectItem>
+                              <SelectItem value="flooring">Flooring</SelectItem>
+                              <SelectItem value="kitchen_bath">Kitchen & Bath Fixtures</SelectItem>
                               <SelectItem value="other">Other / General Repair</SelectItem>
                             </SelectContent>
                           </Select>
