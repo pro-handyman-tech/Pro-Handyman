@@ -53,9 +53,24 @@ export default function Home() {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
+    
+    // Construct mailto link
+    const subject = encodeURIComponent(`New Request: ${values.service} - ${values.name}`);
+    const body = encodeURIComponent(
+      `Name: ${values.name}\n` +
+      `Email: ${values.email}\n` +
+      `Phone: ${values.phone || "Not provided"}\n` +
+      `Zip Code: ${values.zipCode}\n` +
+      `Service Needed: ${values.service}\n\n` +
+      `Details:\n${values.message}`
+    );
+
+    // Open email client
+    window.location.href = `mailto:service@agapeservice.com?subject=${subject}&body=${body}`;
+
     toast({
-      title: "Request Sent!",
-      description: "We'll be in touch shortly to schedule your estimate.",
+      title: "Request Prepared!",
+      description: "Opening your email client to send the request.",
     });
     form.reset();
   }
