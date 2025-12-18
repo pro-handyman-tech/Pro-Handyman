@@ -26,6 +26,7 @@ import plumbingImage from "@assets/generated_images/luxury_chrome_bathroom_fauce
 import electricalImage from "@assets/generated_images/modern_geometric_ceiling_light_fixture.png";
 import flooringImage from "@assets/generated_images/rich_oak_hardwood_flooring_texture.png";
 import fixturesImage from "@assets/generated_images/modern_kitchen_farmhouse_sink_and_fixtures.png";
+import applianceImage from "@assets/generated_images/modern_stainless_steel_washing_machine_detail.png";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -75,6 +76,11 @@ export default function Home() {
       title: "Kitchen & Bath",
       description: "Complete fixture updates, vanity installation, and kitchen sink replacements.",
       image: fixturesImage,
+    },
+    {
+      title: "Appliance Repair",
+      description: "Diagnosis and repair for washers, dryers, refrigerators, dishwashers, and ranges.",
+      image: applianceImage,
     },
   ];
 
@@ -279,6 +285,7 @@ export default function Home() {
                               <SelectItem value="electrical">Electrical Fixtures</SelectItem>
                               <SelectItem value="flooring">Flooring</SelectItem>
                               <SelectItem value="kitchen_bath">Kitchen & Bath Fixtures</SelectItem>
+                              <SelectItem value="appliance">Appliance Repair</SelectItem>
                               <SelectItem value="other">Other / General Repair</SelectItem>
                             </SelectContent>
                           </Select>
