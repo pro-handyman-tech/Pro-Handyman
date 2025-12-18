@@ -31,6 +31,7 @@ import applianceImage from "@assets/generated_images/modern_stainless_steel_wash
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
   email: z.string().email("Invalid email address"),
+  phone: z.string().optional(),
   zipCode: z.string().min(5, "Zip code is required"),
   service: z.string().min(1, "Please select a service"),
   message: z.string().min(10, "Please provide more details"),
@@ -43,6 +44,7 @@ export default function Home() {
     defaultValues: {
       name: "",
       email: "",
+      phone: "",
       zipCode: "",
       service: "",
       message: "",
@@ -271,6 +273,19 @@ export default function Home() {
                           <FormLabel>Email Address</FormLabel>
                           <FormControl>
                             <Input placeholder="john@example.com" {...field} className="bg-gray-50" />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="phone"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Phone Number (Optional)</FormLabel>
+                          <FormControl>
+                            <Input placeholder="(555) 123-4567" {...field} className="bg-gray-50" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
