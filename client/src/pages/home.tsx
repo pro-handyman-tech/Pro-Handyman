@@ -259,9 +259,9 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-bold uppercase tracking-wide">
-                Schedule Service Now
-              </Button>
+              <p className="font-medium text-white/90 italic">
+                Please only make one request and we will try to be in touch within one full business day.
+              </p>
             </div>
             <div className="relative">
               <div className="absolute -inset-4 bg-secondary/20 rounded-xl blur-2xl transform rotate-3"></div>
