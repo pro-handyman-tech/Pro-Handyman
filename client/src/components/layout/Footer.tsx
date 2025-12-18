@@ -8,7 +8,7 @@ export function Footer() {
           
           <div className="space-y-4">
             <h3 className="text-2xl font-bold font-display tracking-tight text-white">
-              AGAPESERVICE<span className="text-secondary">.</span>
+              AGAPEService<span className="text-secondary">.</span>
             </h3>
             <p className="text-primary-foreground/70 leading-relaxed">
               AGAPEService LLC. Master craftsmanship with a mission. We provide top-tier home services to fund sliding-scale repairs for our elderly and disabled neighbors.
