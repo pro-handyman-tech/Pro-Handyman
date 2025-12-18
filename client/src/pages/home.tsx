@@ -66,7 +66,7 @@ export default function Home() {
     );
 
     // Open email client
-    window.location.href = `mailto:service@agapeservice.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:agapeservicellc@hotmail.com?subject=${subject}&body=${body}`;
 
     toast({
       title: "Request Prepared!",
