@@ -119,7 +119,12 @@ export default function Home() {
               <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold uppercase tracking-wide text-base h-14 px-8">
                 Get a Free Estimate
               </Button>
-              <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-primary font-bold uppercase tracking-wide text-base h-14 px-8">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="text-white border-white hover:bg-white hover:text-primary font-bold uppercase tracking-wide text-base h-14 px-8"
+                onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+              >
                 View Our Services
               </Button>
             </div>
@@ -217,14 +222,13 @@ export default function Home() {
             <div>
               <h2 className="text-4xl md:text-5xl font-bold font-display mb-6">HIRE A PRO.<br/>HELP A NEIGHBOR.</h2>
               <p className="text-primary-foreground/80 text-lg mb-8 leading-relaxed">
-                We believe that safe housing is a right, not a privilege. As a solo provider with a vision for a community-wide network, I personally ensure every job meets the highest standards. Your project directly subsidizes essential repairs for elderly and disabled residents in our area.
+                We believe that safe housing is a right, not a privilege. Your project directly subsidizes essential repairs for elderly and disabled residents in our area.
               </p>
               <ul className="space-y-4 mb-8">
                 {[
-                  "Owner-Operated & Personally Guaranteed",
+                  "Quality Guaranteed",
                   "Transparent Upfront Pricing",
                   "Socially Responsible Business Model",
-                  "Building a Future Service Network"
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 font-medium">
                     <CheckCircle2 className="text-secondary h-6 w-6 shrink-0" />
