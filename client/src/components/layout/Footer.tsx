@@ -8,10 +8,10 @@ export function Footer() {
           
           <div className="space-y-4">
             <h3 className="text-2xl font-bold font-display tracking-tight text-white">
-              AGAPE SERVICE<span className="text-secondary">.</span>
+              AGAPESERVICE<span className="text-secondary">.</span>
             </h3>
             <p className="text-primary-foreground/70 leading-relaxed">
-              AGAPE Service LLC. Master craftsmanship with a mission. We provide top-tier home services to fund sliding-scale repairs for our elderly and disabled neighbors.
+              AGAPEService LLC. Master craftsmanship with a mission. We provide top-tier home services to fund sliding-scale repairs for our elderly and disabled neighbors.
             </p>
           </div>
 
@@ -58,7 +58,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 mt-12 pt-8 text-center text-primary-foreground/50 text-sm">
-          <p>&copy; {new Date().getFullYear()} AGAPE Service LLC. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} AGAPEService LLC. All rights reserved.</p>
         </div>
       </div>
     </footer>
