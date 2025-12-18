@@ -9,7 +9,7 @@ export function Navbar() {
         <Link href="/">
           <a className="flex items-center gap-2">
             <span className="font-display text-3xl font-bold tracking-tighter text-primary">
-              AGAPES<span className="text-secondary">.</span>
+              AGAPE SERVICE<span className="text-secondary">.</span>
             </span>
           </a>
         </Link>

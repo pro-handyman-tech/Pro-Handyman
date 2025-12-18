@@ -113,7 +113,7 @@ export default function Home() {
               CRAFTSMANSHIP WITH A CAUSE
             </h1>
             <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl leading-relaxed">
-              Every project you book with A Greenville Area Property Emendation Service helps fund sliding-scale repairs for elderly and disabled neighbors in our community.
+              Every project you book with AGAPE Service helps fund sliding-scale repairs for elderly and disabled neighbors in our community.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold uppercase tracking-wide text-base h-14 px-8">
@@ -334,13 +334,13 @@ export default function Home() {
               {
                 name: "Sarah Jenkins",
                 role: "Homeowner",
-                quote: "AGAPES fixed a complex plumbing issue that two other companies couldn't figure out. Professional, clean, and fast.",
+                quote: "AGAPE Service fixed a complex plumbing issue that two other companies couldn't figure out. Professional, clean, and fast.",
                 stars: 5
               },
               {
                 name: "Michael Torres",
                 role: "Small Business Owner",
-                quote: "I use AGAPES for all maintenance at my restaurant. Their technicians are top-notch and always arrive on time.",
+                quote: "I use AGAPE Service for all maintenance at my restaurant. Their technicians are top-notch and always arrive on time.",
                 stars: 5
               },
               {
