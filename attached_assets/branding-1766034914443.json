@@ -1,0 +1,92 @@
+{
+  "colorScheme": "light",
+  "fonts": [
+    {
+      "family": "helvetica neue",
+      "count": 42
+    },
+    {
+      "family": "helvetica",
+      "count": 42
+    },
+    {
+      "family": "arial",
+      "count": 42
+    },
+    {
+      "family": "Lato",
+      "count": 33
+    },
+    {
+      "family": "lato",
+      "count": 16
+    },
+    {
+      "family": "Merriweather",
+      "count": 13
+    },
+    {
+      "family": "sans-serif",
+      "count": 6
+    }
+  ],
+  "colors": {
+    "primary": "#000222",
+    "accent": "#DC3232",
+    "background": "#EEEEEE",
+    "textPrimary": "#000000",
+    "link": "#DC3232"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Lato",
+      "heading": "Merriweather"
+    },
+    "fontStacks": {
+      "body": [
+        "Lato",
+        "helvetica neue",
+        "helvetica",
+        "arial"
+      ],
+      "heading": [
+        "Merriweather",
+        "lato",
+        "helvetica neue",
+        "helvetica",
+        "arial"
+      ],
+      "paragraph": [
+        "lato",
+        "lato",
+        "helvetica neue",
+        "helvetica",
+        "arial",
+        "sans-serif"
+      ]
+    },
+    "fontSizes": {
+      "h1": "30px",
+      "h2": "22px",
+      "body": "15px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "2px"
+  },
+  "components": {},
+  "images": {
+    "logo": null,
+    "favicon": null,
+    "ogImage": null
+  },
+  "__framework_hints": [
+    "WordPress 6.1.1"
+  ],
+  "confidence": {
+    "buttons": 0,
+    "colors": 0,
+    "overall": 0
+  }
+}
