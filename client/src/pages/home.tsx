@@ -111,7 +111,7 @@ export default function Home() {
             className="max-w-3xl"
           >
             <Badge className="bg-secondary text-secondary-foreground hover:bg-secondary mb-6 px-4 py-1 text-sm font-bold tracking-wider uppercase">
-              Community Driven • Licensed & Insured
+              Community Driven
             </Badge>
             <h1 className="text-5xl md:text-7xl font-bold font-display leading-[1.1] mb-6 tracking-tight">
               CRAFTSMANSHIP WITH A CAUSE
@@ -212,6 +212,26 @@ export default function Home() {
                 </Card>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-24 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl md:text-5xl font-bold font-display text-primary mb-8">OUR STORY</h2>
+            <div className="bg-white p-8 md:p-12 rounded-lg shadow-sm border border-border">
+              <p className="text-xl leading-relaxed text-foreground/80 mb-6 font-medium">
+                "I founded AGAPEService with lifelong experience in the trade, driven by a vision to do more than just fix houses."
+              </p>
+              <div className="h-px w-full bg-border my-8" />
+              <p className="text-lg leading-relaxed text-muted-foreground text-left">
+                Throughout my career, I saw a growing need for more affordable service for all homeowners. But beyond that, I witnessed a dire need to make repairs possible for our most vulnerable neighbors—elderly residents on fixed incomes, families in financial distress due to economic crisis, and individuals for whom essential tasks are impossible due to physical disabilities.
+                <br /><br />
+                These essential maintenance tasks are often taken for granted, but for many, they are significant barriers to safe living. AGAPEService exists to bridge this gap, using professional craftsmanship to serve the entire community.
+              </p>
+            </div>
           </div>
         </div>
       </section>
