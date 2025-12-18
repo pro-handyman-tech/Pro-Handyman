@@ -11,7 +11,7 @@ export function Footer() {
               APEX<span className="text-secondary">.</span>
             </h3>
             <p className="text-primary-foreground/70 leading-relaxed">
-              Rugged reliability for all your home repair needs. We build, fix, and maintain with master craftsmanship.
+              Master craftsmanship with a mission. We provide top-tier home services to fund sliding-scale repairs for our elderly and disabled neighbors.
             </p>
           </div>
 
