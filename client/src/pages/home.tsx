@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, Star, ArrowRight, ShieldCheck, Clock, PenTool } from "lucide-react";
+import { CheckCircle2, Star, ArrowRight, ShieldCheck, Heart, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -107,13 +107,13 @@ export default function Home() {
             className="max-w-3xl"
           >
             <Badge className="bg-secondary text-secondary-foreground hover:bg-secondary mb-6 px-4 py-1 text-sm font-bold tracking-wider uppercase">
-              Licensed & Insured
+              Community Driven • Licensed & Insured
             </Badge>
             <h1 className="text-5xl md:text-7xl font-bold font-display leading-[1.1] mb-6 tracking-tight">
-              MASTER CRAFTSMANSHIP FOR YOUR HOME
+              CRAFTSMANSHIP WITH A CAUSE
             </h1>
             <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl leading-relaxed">
-              From minor repairs to major renovations, Apex delivers rugged reliability and skilled expertise. Plumbing, Electrical, HVAC, and Carpentry under one roof.
+              Every project you book helps fund sliding-scale repairs for elderly and disabled neighbors in our community. Quality work that gives back.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold uppercase tracking-wide text-base h-14 px-8">
@@ -133,29 +133,29 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="flex items-center gap-4 p-4">
               <div className="bg-white p-3 rounded-full shadow-sm">
+                <Heart className="h-8 w-8 text-primary" />
+              </div>
+              <div>
+                <h3 className="font-bold text-lg font-display uppercase">Community Impact</h3>
+                <p className="text-muted-foreground text-sm">Profits support sliding scale services.</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 p-4">
+              <div className="bg-white p-3 rounded-full shadow-sm">
                 <ShieldCheck className="h-8 w-8 text-primary" />
               </div>
               <div>
-                <h3 className="font-bold text-lg font-display uppercase">100% Satisfaction</h3>
-                <p className="text-muted-foreground text-sm">Guaranteed quality on every job.</p>
+                <h3 className="font-bold text-lg font-display uppercase">Trusted Quality</h3>
+                <p className="text-muted-foreground text-sm">Expert work you can rely on.</p>
               </div>
             </div>
             <div className="flex items-center gap-4 p-4">
               <div className="bg-white p-3 rounded-full shadow-sm">
-                <Clock className="h-8 w-8 text-primary" />
+                <Users className="h-8 w-8 text-primary" />
               </div>
               <div>
-                <h3 className="font-bold text-lg font-display uppercase">Punctual Service</h3>
-                <p className="text-muted-foreground text-sm">We value your time and schedule.</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-4 p-4">
-              <div className="bg-white p-3 rounded-full shadow-sm">
-                <PenTool className="h-8 w-8 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-bold text-lg font-display uppercase">Expert Technicians</h3>
-                <p className="text-muted-foreground text-sm">Certified professionals only.</p>
+                <h3 className="font-bold text-lg font-display uppercase">Personal Service</h3>
+                <p className="text-muted-foreground text-sm">Direct work with the owner.</p>
               </div>
             </div>
           </div>
@@ -215,16 +215,16 @@ export default function Home() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-4xl md:text-5xl font-bold font-display mb-6">BUILT ON TRUST. <br/>FORGED IN QUALITY.</h2>
+              <h2 className="text-4xl md:text-5xl font-bold font-display mb-6">HIRE A PRO.<br/>HELP A NEIGHBOR.</h2>
               <p className="text-primary-foreground/80 text-lg mb-8 leading-relaxed">
-                We don't cut corners. Our team of certified professionals brings decades of experience to every project. Whether it's a leaky faucet or a full remodel, we treat your home with the respect it deserves.
+                We believe that safe housing is a right, not a privilege. As a solo provider with a vision for a community-wide network, I personally ensure every job meets the highest standards. Your project directly subsidizes essential repairs for elderly and disabled residents in our area.
               </p>
               <ul className="space-y-4 mb-8">
                 {[
-                  "Licensed, Bonded, and Insured",
+                  "Owner-Operated & Personally Guaranteed",
                   "Transparent Upfront Pricing",
-                  "1-Year Craftsmanship Warranty",
-                  "Same-Day Emergency Service"
+                  "Socially Responsible Business Model",
+                  "Building a Future Service Network"
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 font-medium">
                     <CheckCircle2 className="text-secondary h-6 w-6 shrink-0" />
