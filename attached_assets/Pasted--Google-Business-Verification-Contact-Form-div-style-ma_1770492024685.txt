@@ -1,0 +1,195 @@
+<!-- Google Business Verification Contact Form -->
+<div style="max-width: 500px; margin: 30px auto; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+  
+  <h2 style="color: #2c3e50; text-align: center; margin-bottom: 15px; font-size: 28px;">Contact Us</h2>
+  <p style="text-align: center; color: #666; margin-bottom: 30px; font-size: 16px; line-height: 1.5;">
+    Fill out the form below and we'll get back to you within 24 hours.<br>
+    <strong>Please provide at least one way to contact you.</strong>
+  </p>
+  
+  <form action="https://formsubmit.co/greenvilleareapropertyservice@gmail.com" method="POST" onsubmit="return validateContactForm()">
+    
+    <input type="hidden" name="_subject" value="Website Contact - Greenville Area Property Service">
+    <input type="hidden" name="_template" value="basic">
+    
+    <!-- Name Field -->
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333; font-size: 15px;">
+        Full Name *
+      </label>
+      <input type="text" 
+             name="name" 
+             id="name"
+             placeholder="John Smith" 
+             required 
+             style="width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; box-sizing: border-box;">
+    </div>
+    
+    <!-- Contact Preference Note -->
+    <div style="margin-bottom: 15px; padding: 10px; background: #f0f7ff; border-radius: 5px; border-left: 3px solid #4CAF50;">
+      <p style="margin: 0; color: #2c3e50; font-size: 14px;">
+        <strong>Contact Preference:</strong> Provide email, phone, or both. At least one is required.
+      </p>
+    </div>
+    
+    <!-- Email Field -->
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333; font-size: 15px;">
+        Email Address
+      </label>
+      <input type="email" 
+             name="email" 
+             id="email"
+             placeholder="john.smith@example.com" 
+             style="width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; box-sizing: border-box;">
+      <small style="color: #666; font-size: 13px; margin-top: 5px; display: block;">
+        We'll email you a confirmation and follow up
+      </small>
+    </div>
+    
+    <!-- OR Divider -->
+    <div style="text-align: center; margin: 10px 0; color: #999; font-weight: 600;">
+      OR
+    </div>
+    
+    <!-- Phone Field -->
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333; font-size: 15px;">
+        Phone Number
+      </label>
+      <input type="tel" 
+             name="phone" 
+             id="phone"
+             placeholder="(864) 555-0123" 
+             style="width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; box-sizing: border-box;">
+      <small style="color: #666; font-size: 13px; margin-top: 5px; display: block;">
+        We'll call or text this number to follow up
+      </small>
+    </div>
+    
+    <!-- Service Type -->
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333; font-size: 15px;">
+        Service Needed *
+      </label>
+      <select name="service" 
+              id="service"
+              required
+              style="width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; background: white; box-sizing: border-box;">
+        <option value="">Select a service...</option>
+        <option value="lawn_care">Lawn Care & Maintenance</option>
+        <option value="landscaping">Landscaping Design</option>
+        <option value="pressure_washing">Pressure Washing</option>
+        <option value="gutter_cleaning">Gutter Cleaning</option>
+        <option value="property_cleanup">Property Cleanup</option>
+        <option value="make_ready_cleaning">Make-Ready Cleaning</option>
+        <option value="electrical">Electrical Services</option>
+        <option value="plumbing">Plumbing Services</option>
+        <option value="snow_removal">Snow Removal</option>
+        <option value="other">Other Service</option>
+      </select>
+    </div>
+    
+    <!-- Message -->
+    <div style="margin-bottom: 25px;">
+      <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333; font-size: 15px;">
+        Message
+      </label>
+      <textarea name="message" 
+                id="message"
+                placeholder="Please describe what you need or ask any questions..."
+                rows="4"
+                style="width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; font-family: inherit; resize: vertical; box-sizing: border-box; min-height: 120px;"></textarea>
+    </div>
+    
+    <!-- Contact Preference Summary -->
+    <div id="contact-summary" style="display: none; margin-bottom: 20px; padding: 12px; background: #e8f5e9; border-radius: 6px; border: 1px solid #c8e6c9;">
+      <p style="margin: 0; color: #2e7d32; font-size: 14px;">
+        <strong>✓ Contact method selected:</strong> <span id="summary-text"></span>
+      </p>
+    </div>
+    
+    <!-- Honeypot for spam -->
+    <input type="text" name="_honey" style="display:none">
+    
+    <!-- Submit Button -->
+    <button type="submit" 
+            style="background: #4CAF50; color: white; padding: 16px; border: none; border-radius: 8px; cursor: pointer; font-size: 18px; font-weight: 600; width: 100%;">
+      Submit Request
+    </button>
+    
+    <p style="text-align: center; color: #666; font-size: 13px; margin-top: 15px;">
+      * At least one contact method (email or phone) is required
+    </p>
+    
+  </form>
+  
+</div>
+
+<script>
+function validateContactForm() {
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const name = document.getElementById('name').value.trim();
+  
+  // Check if at least one contact method is provided
+  if (!email && !phone) {
+    alert('Please provide at least one way to contact you: email or phone number.');
+    return false;
+  }
+  
+  // Validate email if provided
+  if (email && !isValidEmail(email)) {
+    alert('Please enter a valid email address or leave it blank if using phone.');
+    return false;
+  }
+  
+  // Validate phone if provided
+  if (phone && !isValidPhone(phone)) {
+    alert('Please enter a valid phone number (at least 10 digits) or leave it blank if using email.');
+    return false;
+  }
+  
+  return true;
+}
+
+function isValidEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+function isValidPhone(phone) {
+  // Remove all non-digits
+  const digits = phone.replace(/\D/g, '');
+  return digits.length >= 10;
+}
+
+// Update contact summary as user types
+document.addEventListener('DOMContentLoaded', function() {
+  const emailInput = document.getElementById('email');
+  const phoneInput = document.getElementById('phone');
+  const summaryDiv = document.getElementById('contact-summary');
+  const summaryText = document.getElementById('summary-text');
+  
+  function updateContactSummary() {
+    const email = emailInput.value.trim();
+    const phone = phoneInput.value.trim();
+    
+    if (email && phone) {
+      summaryText.textContent = 'We will contact you by email and phone';
+      summaryDiv.style.display = 'block';
+    } else if (email) {
+      summaryText.textContent = 'We will contact you by email';
+      summaryDiv.style.display = 'block';
+    } else if (phone) {
+      summaryText.textContent = 'We will contact you by phone';
+      summaryDiv.style.display = 'block';
+    } else {
+      summaryDiv.style.display = 'none';
+    }
+  }
+  
+  emailInput.addEventListener('input', updateContactSummary);
+  phoneInput.addEventListener('input', updateContactSummary);
+});
+</script>
