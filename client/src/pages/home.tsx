@@ -34,7 +34,10 @@ const formSchema = z.object({
   phone: z.string().optional(),
   zipCode: z.string().min(5, "Zip code is required"),
   service: z.string().min(1, "Please select a service"),
-  message: z.string().min(10, "Please provide more details"),
+  message: z.string().optional(),
+}).refine((data) => data.email || data.phone, {
+  message: "Please provide at least one contact method (Email or Phone)",
+  path: ["email"],
 });
 
 export default function Home() {
@@ -51,28 +54,44 @@ export default function Home() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     
-    // Construct mailto link
-    const subject = encodeURIComponent(`New Request: ${values.service} - ${values.name}`);
-    const body = encodeURIComponent(
-      `Name: ${values.name}\n` +
-      `Email: ${values.email}\n` +
-      `Phone: ${values.phone || "Not provided"}\n` +
-      `Zip Code: ${values.zipCode}\n` +
-      `Service Needed: ${values.service}\n\n` +
-      `Details:\n${values.message}`
-    );
+    try {
+      const formData = new FormData();
+      formData.append("name", values.name);
+      formData.append("email", values.email || "");
+      formData.append("phone", values.phone || "");
+      formData.append("service", values.service);
+      formData.append("zipCode", values.zipCode);
+      formData.append("message", values.message || "");
+      formData.append("_subject", `Website Contact - Greenville Area Property Service`);
+      formData.append("_template", "basic");
 
-    // Open email client
-    window.location.href = `mailto:agapeservicellc@hotmail.com?subject=${subject}&body=${body}`;
+      const response = await fetch("https://formsubmit.co/ajax/greenvilleareapropertyservice@gmail.com", {
+        method: "POST",
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
 
-    toast({
-      title: "Request Prepared!",
-      description: "Opening your email client to send the request.",
-    });
-    form.reset();
+      if (response.ok) {
+        toast({
+          title: "Request Sent!",
+          description: "We've received your request and will get back to you soon.",
+        });
+        form.reset();
+      } else {
+        throw new Error("Form submission failed");
+      }
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Submission Error",
+        description: "There was a problem sending your request. Please try again.",
+      });
+    }
   }
 
   const services = [
@@ -310,23 +329,35 @@ export default function Home() {
                           <FormControl>
                             <Input placeholder="john@example.com" {...field} className="bg-gray-50" />
                           </FormControl>
+                          <p className="text-[0.8rem] text-muted-foreground">
+                            We'll email you a confirmation and follow up
+                          </p>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
+                    <div className="text-center text-xs font-bold text-muted-foreground py-2">OR</div>
                     <FormField
                       control={form.control}
                       name="phone"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Phone Number (Optional)</FormLabel>
+                          <FormLabel>Phone Number</FormLabel>
                           <FormControl>
                             <Input placeholder="(555) 123-4567" {...field} className="bg-gray-50" />
                           </FormControl>
+                          <p className="text-[0.8rem] text-muted-foreground">
+                            We'll call or text this number to follow up
+                          </p>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
+                    <div className="p-3 bg-blue-50 border-l-4 border-primary rounded-r-md">
+                      <p className="text-sm font-medium text-blue-900">
+                        Contact Preference: Provide email, phone, or both. At least one is required.
+                      </p>
+                    </div>
                     <FormField
                       control={form.control}
                       name="zipCode"
@@ -353,12 +384,16 @@ export default function Home() {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="plumbing">Plumbing Fixtures</SelectItem>
-                              <SelectItem value="electrical">Electrical Fixtures</SelectItem>
-                              <SelectItem value="flooring">Flooring</SelectItem>
-                              <SelectItem value="kitchen_bath">Kitchen & Bath Fixtures</SelectItem>
-                              <SelectItem value="appliance">Appliance Repair</SelectItem>
-                              <SelectItem value="other">Other / General Repair</SelectItem>
+                              <SelectItem value="lawn_care">Lawn Care & Maintenance</SelectItem>
+                              <SelectItem value="landscaping">Landscaping Design</SelectItem>
+                              <SelectItem value="pressure_washing">Pressure Washing</SelectItem>
+                              <SelectItem value="gutter_cleaning">Gutter Cleaning</SelectItem>
+                              <SelectItem value="property_cleanup">Property Cleanup</SelectItem>
+                              <SelectItem value="make_ready_cleaning">Make-Ready Cleaning</SelectItem>
+                              <SelectItem value="electrical">Electrical Services</SelectItem>
+                              <SelectItem value="plumbing">Plumbing Services</SelectItem>
+                              <SelectItem value="snow_removal">Snow Removal</SelectItem>
+                              <SelectItem value="other">Other Service</SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
